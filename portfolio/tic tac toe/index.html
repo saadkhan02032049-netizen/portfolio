@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tic Tac Toe</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<style>
+    
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(circle at top left, #172554, transparent 35%),
+        radial-gradient(circle at bottom right, #0e7490, transparent 30%),
+        #050816;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    color: white;
+
+    padding-top: 100px;
+    padding-bottom: 50px;
+
+    body {
+    background: #020617;
+    color: white;
+}
+
+.back-btn {
+    position: fixed;
+
+    top: 15px;
+    left: 15px;
+
+    padding: 8px 14px;
+
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+
+    background: #0f172a;
+    color: #38bdf8;
+
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+
+    transition: 0.3s;
+
+    z-index: 9999;
+}
+
+.back-btn:hover {
+    background: #38bdf8;
+    color: #020617;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.8);
+}
+
+}
+
+.container {
+    position: relative;
+}
+
+.score {
+    text-align: center;
+
+    font-size: 22px;
+
+    font-weight: bold;
+
+    color: #ffffff;
+
+    padding: 15px;
+
+    border: 1px solid #1e3a5f;
+
+    border-radius: 15px;
+
+    background: rgba(11, 18, 32, 0.8);
+
+    box-shadow:
+        0 0 15px rgba(0, 229, 255, 0.08);
+}
+
+
+.score:first-child {
+    color: #ff4d6d;
+}
+
+
+.score:last-child {
+    color: #00e5ff;
+}
+
+.score h2 {
+    margin-top: 8px;
+    margin-bottom: 0;
+
+    font-size: 35px;
+
+    color: white;
+}
+
+.btn-primary {
+    background: #00e5ff;
+
+    border: 1px solid #00e5ff;
+
+    color: #061018;
+
+    font-weight: bold;
+
+    border-radius: 9px;
+
+    padding: 10px 20px;
+
+    transition: 0.3s;
+
+    box-shadow:
+        0 0 10px rgba(0, 229, 255, 0.35);
+}
+
+.btn-primary:hover {
+    background: #00b8d4;
+
+    border-color: #00b8d4;
+
+    color: white;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 20px #00e5ff;
+}
+
+.btn-warning {
+    background: transparent;
+
+    border: 1px solid #ffb000;
+
+    color: #ffb000;
+
+    font-weight: bold;
+
+    border-radius: 9px;
+
+    padding: 10px 20px;
+
+    transition: 0.3s;
+}
+
+.btn-warning:hover {
+    background: #ffb000;
+
+    border-color: #ffb000;
+
+    color: #111827;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 18px rgba(255, 176, 0, 0.6);
+}
+
+
+.container[style*="max-width:390px"] {
+    max-width: 390px !important;
+
+    padding: 15px;
+
+    background: #0b1220;
+
+    border: 1px solid #00e5ff;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 20px rgba(0, 229, 255, 0.2),
+        inset 0 0 20px rgba(0, 229, 255, 0.04);
+}
+
+
+.box {
+    height: 120px;
+
+    border: 1px solid #24506a;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 55px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    background: #0b0f19;
+
+    color: #00e5ff;
+
+    transition:
+        background 0.25s,
+        transform 0.2s,
+        box-shadow 0.25s;
+}
+
+
+.box:hover {
+    background: #101c30;
+
+    box-shadow:
+        inset 0 0 15px rgba(0, 229, 255, 0.15);
+
+    transform: scale(1.02);
+
+    z-index: 2;
+}
+
+
+#winner {
+    text-align: center;
+
+    min-height: 45px;
+
+    font-size: 28px;
+
+    color: #2ed573;
+
+    margin: 20px 0;
+
+    font-weight: bold;
+
+    text-shadow:
+        0 0 10px #2ed573,
+        0 0 20px rgba(46, 213, 115, 0.5);
+}
+
+
+
+.box {
+    text-shadow:
+        0 0 10px rgba(0, 229, 255, 0.7);
+}
+
+
+@media (max-width: 576px) {
+
+    body {
+        padding: 20px 10px;
+    }
+
+    .score {
+        font-size: 18px;
+
+        padding: 10px;
+    }
+
+    .score h2 {
+        font-size: 28px;
+    }
+
+    .box {
+        height: 95px;
+
+        font-size: 42px;
+    }
+
+    #winner {
+        font-size: 23px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .box {
+        height: 80px;
+
+        font-size: 35px;
+    }
+
+    .btn-primary,
+    .btn-warning {
+        padding: 8px 12px;
+
+        font-size: 14px;
+    }
+
+}
+</style>
+
+<body>
+
+<a href="../index.html" class="back-btn">
+    ← Back to Portfolio
+</a>
+
+<div class="container game-container">
+
+<div class="row mb-4">
+
+<div class="col-md-4 score">
+
+❌ Player 1
+
+<h2 id="crossScore">0</h2>
+
+</div>
+
+<div class="col-md-4 text-center">
+
+<button class="btn btn-primary mb-2"
+onclick="restartGame()">
+Restart Game
+</button>
+
+<br>
+
+<button class="btn btn-warning"
+onclick="resetScore()">
+Reset Score
+</button>
+
+</div>
+
+<div class="col-md-4 score">
+
+✔️ Player 2
+
+<h2 id="tickScore">0</h2>
+
+</div>
+
+</div>
+
+<div id="winner"></div>
+
+<div class="container" style="max-width:390px;">
+
+<div class="row g-0">
+
+<div class="col-4 box" id="t1" onclick="applyMarking('t1')"></div>
+<div class="col-4 box" id="t2" onclick="applyMarking('t2')"></div>
+<div class="col-4 box" id="t3" onclick="applyMarking('t3')"></div>
+
+<div class="col-4 box" id="m1" onclick="applyMarking('m1')"></div>
+<div class="col-4 box" id="m2" onclick="applyMarking('m2')"></div>
+<div class="col-4 box" id="m3" onclick="applyMarking('m3')"></div>
+
+<div class="col-4 box" id="b1" onclick="applyMarking('b1')"></div>
+<div class="col-4 box" id="b2" onclick="applyMarking('b2')"></div>
+<div class="col-4 box" id="b3" onclick="applyMarking('b3')"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+    
+</body>
+</html>
