@@ -21,7 +21,10 @@ document.querySelectorAll('.nav-link').forEach(function (link) {
 });
 
 
-const contactForm = document.querySelector('form');
+// Initialize EmailJS
+emailjs.init('YOUR_PUBLIC_KEY_HERE');
+
+const contactForm = document.querySelector('#contactForm');
 
 if (contactForm) {
 
@@ -29,18 +32,10 @@ if (contactForm) {
 
         event.preventDefault();
 
-        const name = document.querySelector(
-            'input[type="text"]'
-        ).value;
-
-        const email = document.querySelector(
-            'input[type="email"]'
-        ).value;
-
-        const message = document.querySelector(
-            'textarea'
-        ).value;
-
+        const submitBtn = document.getElementById('submitBtn');
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const message = document.getElementById('message').value;
 
         if (
             name.trim() === '' ||
@@ -54,15 +49,39 @@ if (contactForm) {
 
         }
 
+        // Show loading state
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
 
-        alert(
-            'Thank you, ' +
-            name +
-            '! Your message has been sent.'
-        );
+        // EmailJS parameters
+        const templateParams = {
+            to_email: 'your-email@gmail.com',
+            from_name: name,
+            from_email: email,
+            message: message
+        };
 
-
-        contactForm.reset();
+        // Send email using EmailJS
+        emailjs.send(
+            'YOUR_SERVICE_ID_HERE',
+            'YOUR_TEMPLATE_ID_HERE',
+            templateParams
+        )
+        .then(function(response) {
+            alert(
+                'Thank you, ' +
+                name +
+                '! Your message has been sent successfully.'
+            );
+            contactForm.reset();
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send Message';
+        }, function(error) {
+            alert('Failed to send message. Please try again.');
+            console.error('EmailJS error:', error);
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send Message';
+        });
 
     });
 
