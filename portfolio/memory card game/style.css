@@ -1,0 +1,598 @@
+/* =========================================
+   MEMORY CARD GAME
+   PORTFOLIO MATCHING THEME
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #ffffff;
+
+    background:
+        radial-gradient(circle at top left, rgba(23, 37, 84, 0.95), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(0, 229, 255, 0.12), transparent 32%),
+        linear-gradient(135deg, #020817 0%, #0b1120 35%, #111827 100%);
+
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    overflow-x: hidden;
+}
+
+
+/* =========================================
+   BACK TO PORTFOLIO
+========================================= */
+
+.back-btn {
+    display: inline-block;
+
+    margin-top: 15px;
+    margin-bottom: 25px;
+
+    padding: 10px 20px;
+
+    color: #00eaff;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    text-decoration: underline;
+
+    background: rgba(3, 22, 52, 0.75);
+
+    border: 1px solid #008cff;
+    border-radius: 9px;
+
+    box-shadow:
+        0 0 8px rgba(0, 140, 255, 0.35);
+
+    transition: 0.3s ease;
+}
+
+.back-btn:hover {
+    color: #ffffff;
+
+    background: rgba(0, 140, 255, 0.18);
+
+    border-color: #00d9ff;
+
+    text-decoration: none;
+
+    box-shadow:
+        0 0 15px rgba(0, 217, 255, 0.55);
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   GAME CONTAINER
+========================================= */
+
+.game-container {
+    width: 100%;
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    padding: 35px;
+
+    background:
+        linear-gradient(145deg, rgba(9, 17, 31, 0.96), rgba(10, 21, 39, 0.98));
+
+    border: 1px solid rgba(0, 229, 255, 0.55);
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 18px rgba(0, 229, 255, 0.14),
+        0 0 30px rgba(0, 140, 255, 0.08),
+        inset 0 0 25px rgba(0, 229, 255, 0.04);
+}
+
+
+/* =========================================
+   TITLE
+========================================= */
+
+.game-title {
+    margin: 0;
+
+    text-align: center;
+
+    font-size: 38px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    color: #f5ffff;
+
+    text-shadow:
+        0 0 7px rgba(0, 234, 255, 0.95),
+        0 0 16px rgba(0, 200, 255, 0.7),
+        0 0 30px rgba(0, 150, 255, 0.35);
+}
+
+
+/* =========================================
+   SUBTITLE
+========================================= */
+
+.game-subtitle {
+    margin-top: 8px;
+    margin-bottom: 30px;
+
+    text-align: center;
+
+    color: #d9e9f7;
+
+    font-size: 15px;
+    font-weight: 500;
+}
+
+
+/* =========================================
+   INFO BOXES
+========================================= */
+
+.info-box {
+    padding: 13px 5px;
+
+    text-align: center;
+
+    background: rgba(2, 16, 39, 0.85);
+
+    border: 1px solid rgba(0, 157, 255, 0.45);
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 0 8px rgba(0, 119, 255, 0.12);
+
+    transition: 0.3s ease;
+}
+
+.info-box:hover {
+    border-color: rgba(0, 217, 255, 0.8);
+
+    box-shadow:
+        0 0 14px rgba(0, 200, 255, 0.25);
+}
+
+
+.info-box h6 {
+    margin-bottom: 5px;
+
+    color: #a9c4d9;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+}
+
+
+.info-box span {
+    color: #00eaff;
+
+    font-size: 23px;
+    font-weight: 700;
+
+    text-shadow:
+        0 0 8px rgba(0, 234, 255, 0.65);
+}
+
+
+/* =========================================
+   GAME BOARD
+========================================= */
+
+#gameBoard {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+
+/* =========================================
+   CARD CONTAINER
+========================================= */
+
+.card-container {
+    height: 125px;
+
+    perspective: 1000px;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   MEMORY CARD
+========================================= */
+
+.memory-card {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    transform-style: preserve-3d;
+
+    transition:
+        transform 0.5s ease;
+}
+
+
+/* =========================================
+   FLIPPED CARD
+========================================= */
+
+.memory-card.flipped {
+    transform: rotateY(180deg);
+}
+
+
+/* =========================================
+   CARD FRONT + BACK
+========================================= */
+
+.card-front,
+.card-back {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+
+/* =========================================
+   CARD FRONT
+========================================= */
+
+.card-front {
+    background:
+        linear-gradient(
+            145deg,
+            #071d40,
+            #030e25
+        );
+
+    border: 1px solid #007dcc;
+
+    color: #00eaff;
+
+    font-size: 36px;
+    font-weight: 800;
+
+    text-shadow:
+        0 0 8px #00eaff;
+
+    box-shadow:
+        0 0 8px rgba(0, 140, 255, 0.22),
+        inset 0 0 15px rgba(0, 140, 255, 0.04);
+
+    transition: 0.3s ease;
+}
+
+
+/* =========================================
+   CARD HOVER
+========================================= */
+
+.card-container:hover .card-front {
+    border-color: #00d9ff;
+
+    box-shadow:
+        0 0 16px rgba(0, 217, 255, 0.5),
+        inset 0 0 15px rgba(0, 217, 255, 0.06);
+
+    transform: scale(1.02);
+}
+
+
+/* =========================================
+   CARD BACK
+========================================= */
+
+.card-back {
+    background:
+        linear-gradient(
+            145deg,
+            #082c5c,
+            #041735
+        );
+
+    border: 1px solid #00cfff;
+
+    font-size: 42px;
+
+    transform: rotateY(180deg);
+
+    box-shadow:
+        0 0 14px rgba(0, 200, 255, 0.35),
+        inset 0 0 15px rgba(0, 200, 255, 0.05);
+}
+
+
+/* =========================================
+   MATCHED CARD
+========================================= */
+
+.memory-card.matched {
+    opacity: 0.55;
+
+    cursor: default;
+}
+
+
+/* =========================================
+   RESTART BUTTON
+========================================= */
+
+.restart-btn {
+    width: 100%;
+    max-width: 280px;
+
+    padding: 12px 25px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #16d9ee;
+
+    color: #00283a;
+
+    font-size: 15px;
+    font-weight: 800;
+
+    letter-spacing: 0.8px;
+
+    box-shadow:
+        0 0 10px rgba(0, 217, 255, 0.35);
+
+    transition: 0.3s ease;
+}
+
+
+.restart-btn:hover {
+    background: #32e5f7;
+
+    color: #00283a;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 20px rgba(0, 217, 255, 0.65);
+}
+
+
+.restart-btn:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   GAME MESSAGE
+========================================= */
+
+.game-message {
+    margin: 20px auto 0;
+
+    padding: 14px;
+
+    text-align: center;
+
+    background: rgba(2, 25, 50, 0.9);
+
+    border: 1px solid #00cfff;
+
+    border-radius: 9px;
+
+    color: #00eaff;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    box-shadow:
+        0 0 12px rgba(0, 200, 255, 0.25);
+
+    text-shadow:
+        0 0 5px rgba(0, 234, 255, 0.5);
+}
+
+
+/* =========================================
+   TIMER WARNING
+========================================= */
+
+.timer-warning {
+    color: #ffd54a !important;
+
+    text-shadow:
+        0 0 8px rgba(255, 213, 74, 0.7) !important;
+}
+
+
+/* =========================================
+   TIMER DANGER
+========================================= */
+
+.timer-danger {
+    color: #ff6b6b !important;
+
+    text-shadow:
+        0 0 8px rgba(255, 80, 80, 0.75) !important;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+
+    .game-container {
+        max-width: 600px;
+
+        padding: 28px;
+    }
+
+    .game-title {
+        font-size: 34px;
+    }
+
+    .card-container {
+        height: 115px;
+    }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 576px) {
+
+    body {
+        background:
+            radial-gradient(
+                circle at 50% 10%,
+                rgba(0, 119, 255, 0.16),
+                transparent 30%
+            ),
+            #020817;
+    }
+
+
+    .container {
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+    }
+
+
+    .back-btn {
+        margin-top: 8px;
+        margin-bottom: 20px;
+
+        padding: 8px 15px;
+
+        font-size: 14px;
+    }
+
+
+    .game-container {
+        padding: 20px 15px;
+
+        border-radius: 16px;
+    }
+
+
+    .game-title {
+        font-size: 27px;
+
+        letter-spacing: 1px;
+    }
+
+
+    .game-subtitle {
+        font-size: 13px;
+
+        margin-bottom: 22px;
+    }
+
+
+    .info-box {
+        padding: 10px 3px;
+    }
+
+
+    .info-box h6 {
+        font-size: 9px;
+
+        letter-spacing: 1px;
+    }
+
+
+    .info-box span {
+        font-size: 19px;
+    }
+
+
+    .card-container {
+        height: 100px;
+    }
+
+
+    .card-front {
+        font-size: 29px;
+    }
+
+
+    .card-back {
+        font-size: 34px;
+    }
+
+
+    .restart-btn {
+        max-width: 250px;
+
+        font-size: 14px;
+    }
+
+
+    .game-message {
+        font-size: 14px;
+    }
+}
+
+
+/* =========================================
+   VERY SMALL PHONES
+========================================= */
+
+@media (max-width: 360px) {
+
+    .game-container {
+        padding: 18px 10px;
+    }
+
+
+    .game-title {
+        font-size: 23px;
+    }
+
+
+    .card-container {
+        height: 85px;
+    }
+
+
+    .card-front {
+        font-size: 25px;
+    }
+
+
+    .card-back {
+        font-size: 30px;
+    }
+
+
+    .info-box span {
+        font-size: 17px;
+    }
+}
