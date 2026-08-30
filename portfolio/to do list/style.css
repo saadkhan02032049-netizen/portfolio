@@ -1,12 +1,20 @@
+/* =========================
+   RESET
+========================= */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+
+/* =========================
+   BODY
+========================= */
+
 body {
     min-height: 100vh;
-
     font-family: Arial, Helvetica, sans-serif;
 
     background:
@@ -17,14 +25,17 @@ body {
             #020617
         );
 
-    color: white;
-
+    color: #ffffff;
     overflow-x: hidden;
 }
 
+
+/* =========================
+   BACK TO PORTFOLIO
+========================= */
+
 .back-btn {
     position: fixed;
-
     top: 20px;
     left: 20px;
 
@@ -34,11 +45,11 @@ body {
     border-radius: 10px;
 
     background: rgba(15, 23, 42, 0.9);
-
     color: #38bdf8;
 
     font-size: 15px;
     font-weight: bold;
+    text-decoration: none;
 
     cursor: pointer;
 
@@ -52,7 +63,6 @@ body {
 
 .back-btn:hover {
     background: #38bdf8;
-
     color: #020617;
 
     transform: translateY(-2px);
@@ -61,16 +71,25 @@ body {
         0 0 20px rgba(56, 189, 248, 0.8);
 }
 
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
 .main-container {
     min-height: 100vh;
 
     display: flex;
-
     justify-content: center;
     align-items: center;
 
     padding: 80px 20px 40px;
 }
+
+
+/* =========================
+   TODO CONTAINER
+========================= */
 
 .todo-container {
     width: 100%;
@@ -78,11 +97,9 @@ body {
 
     padding: 35px;
 
-    background:
-        rgba(15, 23, 42, 0.94);
+    background: rgba(15, 23, 42, 0.94);
 
     border: 1px solid rgba(56, 189, 248, 0.35);
-
     border-radius: 20px;
 
     box-shadow:
@@ -91,6 +108,11 @@ body {
 
     backdrop-filter: blur(10px);
 }
+
+
+/* =========================
+   TITLE
+========================= */
 
 h1 {
     text-align: center;
@@ -107,6 +129,11 @@ h1 {
         0 0 25px rgba(56, 189, 248, 0.3);
 }
 
+
+/* =========================
+   SUBTITLE
+========================= */
+
 .subtitle {
     text-align: center;
 
@@ -115,30 +142,39 @@ h1 {
     margin-bottom: 30px;
 }
 
+
+/* =========================
+   FORM LABEL
+========================= */
+
 .form-label {
-    font-weight: 600;
+    display: block;
+
+    margin-bottom: 8px;
 
     color: #e2e8f0;
 
-    margin-bottom: 8px;
+    font-weight: 600;
 }
 
+
+/* =========================
+   TASK INPUT
+========================= */
+
 .task-input {
-    height: 50px;
-
     width: 100%;
-
-    border-radius: 10px;
-
-    border: 1px solid #334155;
+    height: 50px;
 
     padding: 10px 15px;
 
+    border: 1px solid #334155;
+    border-radius: 10px;
+
+    background: #020617 !important;
+    color: #ffffff !important;
+
     font-size: 16px;
-
-    background: #020617;
-
-    color: white;
 
     transition: 0.3s;
 }
@@ -150,30 +186,47 @@ h1 {
 .task-input:focus {
     outline: none;
 
-    border-color: #38bdf8;
+    border-color: #38bdf8 !important;
 
     box-shadow:
         0 0 0 2px rgba(56, 189, 248, 0.15),
-        0 0 15px rgba(56, 189, 248, 0.25);
+        0 0 15px rgba(56, 189, 248, 0.25) !important;
 }
+
+
+/* =========================
+   ERROR TEXT
+========================= */
 
 .error-text {
     min-height: 24px;
 
     margin-top: 8px;
+    margin-bottom: 0;
 
     color: #fb7185;
 
     font-size: 14px;
 }
 
+
+/* =========================
+   BUTTON CONTAINER
+========================= */
+
 .button-container {
     display: flex;
 
     gap: 12px;
 
+    margin-top: 15px;
     margin-bottom: 25px;
 }
+
+
+/* =========================
+   COMMON BUTTON STYLE
+========================= */
 
 .add-btn,
 .clear-btn {
@@ -190,21 +243,24 @@ h1 {
     transition: 0.3s;
 }
 
+
+/* =========================
+   ADD BUTTON
+========================= */
+
 .add-btn {
-    border: 1px solid #38bdf8;
+    border: 1px solid #38bdf8 !important;
 
-    background: #0ea5e9;
-
-    color: white;
+    background: #0ea5e9 !important;
+    color: #ffffff !important;
 
     box-shadow:
         0 0 10px rgba(14, 165, 233, 0.35);
 }
 
 .add-btn:hover {
-    background: #38bdf8;
-
-    color: #020617;
+    background: #38bdf8 !important;
+    color: #020617 !important;
 
     transform: translateY(-2px);
 
@@ -212,21 +268,24 @@ h1 {
         0 0 20px rgba(56, 189, 248, 0.7);
 }
 
+
+/* =========================
+   CLEAR BUTTON
+========================= */
+
 .clear-btn {
-    border: 1px solid #fb7185;
+    border: 1px solid #fb7185 !important;
 
-    background: #e11d48;
-
-    color: white;
+    background: #e11d48 !important;
+    color: #ffffff !important;
 
     box-shadow:
         0 0 10px rgba(225, 29, 72, 0.25);
 }
 
 .clear-btn:hover {
-    background: #fb7185;
-
-    color: #020617;
+    background: #fb7185 !important;
+    color: #020617 !important;
 
     transform: translateY(-2px);
 
@@ -234,18 +293,27 @@ h1 {
         0 0 20px rgba(251, 113, 133, 0.6);
 }
 
+
+/* =========================
+   TODO CARD
+========================= */
+
 .todo-card {
-    border: 1px solid #1e3a5f;
-
-    border-radius: 15px;
-
     overflow: hidden;
+
+    border: 1px solid #1e3a5f;
+    border-radius: 15px;
 
     background: #0b1220;
 
     box-shadow:
         0 0 15px rgba(56, 189, 248, 0.08);
 }
+
+
+/* =========================
+   CARD HEADER
+========================= */
 
 .card-header-custom {
     display: flex;
@@ -272,37 +340,53 @@ h1 {
         0 0 8px rgba(56, 189, 248, 0.4);
 }
 
+
+/* =========================
+   TASK COUNT
+========================= */
+
 #task-count {
     font-size: 13px;
-
     font-weight: 500;
 
     color: #94a3b8;
 }
 
+
+/* =========================
+   CARD BODY
+========================= */
+
 .card-body-custom {
     padding: 15px;
 }
+
+
+/* =========================
+   TASK LIST
+========================= */
 
 #card-body {
     list-style: none;
 
     padding: 0;
-
     margin: 0;
 }
+
+
+/* =========================
+   TASK ITEM
+========================= */
 
 .task-item {
     display: flex;
 
     align-items: center;
-
     justify-content: space-between;
 
     gap: 10px;
 
     padding: 13px 15px;
-
     margin-bottom: 10px;
 
     background:
@@ -313,10 +397,13 @@ h1 {
         );
 
     border: 1px solid #1e293b;
-
     border-radius: 10px;
 
     transition: 0.3s;
+}
+
+.task-item:last-child {
+    margin-bottom: 0;
 }
 
 .task-item:hover {
@@ -327,6 +414,11 @@ h1 {
     box-shadow:
         0 0 15px rgba(56, 189, 248, 0.15);
 }
+
+
+/* =========================
+   TASK TEXT
+========================= */
 
 .task-text {
     flex: 1;
@@ -340,10 +432,90 @@ h1 {
     color: #e2e8f0;
 }
 
+
+/* =========================
+   COMPLETED TASK
+========================= */
+
 .completed {
     text-decoration: line-through;
 
     color: #64748b;
 
     opacity: 0.7;
+}
+
+
+/* =========================
+   EMPTY MESSAGE
+========================= */
+
+#empty-message {
+    padding: 25px 10px;
+
+    text-align: center;
+
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   TASK BUTTONS
+========================= */
+
+.task-item button {
+    border: none;
+
+    padding: 7px 10px;
+
+    border-radius: 7px;
+
+    background: transparent;
+
+    color: #94a3b8;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.task-item button:hover {
+    background: rgba(56, 189, 248, 0.1);
+
+    color: #38bdf8;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+
+    .main-container {
+        padding: 80px 15px 30px;
+    }
+
+    .todo-container {
+        padding: 25px 20px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .button-container {
+        flex-direction: column;
+    }
+
+    .back-btn {
+        top: 15px;
+        left: 15px;
+
+        padding: 8px 15px;
+
+        font-size: 14px;
+    }
 }
