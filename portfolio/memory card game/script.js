@@ -272,9 +272,12 @@ function flipCard() {
     }
 
 
-    // Don't allow clicking the same card twice
+    // Ignore matched cards and the same card twice
 
-    if (this === firstCard) {
+    if (
+        this.classList.contains("matched") ||
+        this === firstCard
+    ) {
 
         return;
 
